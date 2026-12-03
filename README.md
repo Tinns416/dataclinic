@@ -9,6 +9,7 @@ one self-contained HTML page you can hand to someone else.
 [![Python](https://img.shields.io/badge/python-3.10%2B-2b3138)](https://www.python.org/)
 [![License](https://img.shields.io/badge/license-MIT-136a58)](LICENSE)
 [![Deps](https://img.shields.io/badge/dependencies-none-a8232b)](#)
+[![tests](https://github.com/Tinns416/dataclinic/actions/workflows/tests.yml/badge.svg)](https://github.com/Tinns416/dataclinic/actions/workflows/tests.yml)
 
 ```bash
 pip install git+https://github.com/Tinns416/dataclinic    # 还没发到 PyPI
