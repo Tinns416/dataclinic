@@ -11,9 +11,11 @@ one self-contained HTML page you can hand to someone else.
 [![Deps](https://img.shields.io/badge/dependencies-none-a8232b)](#)
 
 ```bash
-pip install dataclinic
+pip install git+https://github.com/Tinns416/dataclinic    # 还没发到 PyPI
 dataclinic check train.jsonl --ref benchmark.json --html report.html
 ```
+
+或者免安装，克隆下来直接跑：`python -m dataclinic check ...`（只要 Python 3.10+，没有任何第三方依赖）。
 
 `--html` 生成的是一个**单文件、无外部请求**的页面：双击就能离线打开，也能直接丢进群里。
 想先看它长什么样，用仓库自带的小样本（8 条，里面埋了一对近似重复和一条整题照抄）：
@@ -21,6 +23,8 @@ dataclinic check train.jsonl --ref benchmark.json --html report.html
 ```bash
 dataclinic check examples/train_demo.jsonl --ref examples/bench_demo.json --html demo.html
 ```
+
+![报告预览](docs/preview.png)
 
 ---
 

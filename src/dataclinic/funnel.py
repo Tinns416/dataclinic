@@ -401,11 +401,16 @@ def run_funnel(
                 exact_hit += 1
                 hit_count += 1
                 max_cov = 1.0
+                # 整题照抄时它是「完全重合」，也要计入最长连续重合，
+                # 否则会出现「连续重合 0 个 gram，最高覆盖 100%」这种自相矛盾的输出
+                span = len(s) - ngram + 1
+                if span > max_shared:
+                    max_shared = span
                 if len(hits) < max_examples:
                     hits.append(
                         {
                             "question": _brief(q, 80),
-                            "overlap": len(s) - ngram + 1,
+                            "overlap": span,
                             "coverage": 1.0,
                             "kind": "exact",
                         }
@@ -452,6 +457,8 @@ def run_funnel(
             "rate": round(hit_count / len(near_kept), 4) if near_kept else 0.0,
             "max_coverage": round(max_cov, 3),
             "max_shared": max_shared,
+            "min_shared": 20,
+            "coverage_threshold": 0.5,
             "examples": hits,
         }
     else:

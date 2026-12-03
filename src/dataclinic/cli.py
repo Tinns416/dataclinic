@@ -128,12 +128,26 @@ def main(argv: list[str] | None = None) -> int:
     if con.get("skipped"):
         print("评测集污染：未提供 --ref，跳过")
     else:
-        print(
-            f"评测集污染：{con['hit']} / {_fmt(rep.kept)} 条疑似泄漏 "
-            f"（{con['ngram']}-gram 包含度 ≥ 0.5，"
-            f"最长连续重合 {con.get('max_shared', 0)} 个 gram，"
-            f"最高覆盖 {con.get('max_coverage', 0) * 100:.0f}%）"
-        )
+        minsh = con.get("min_shared", 20)
+        cov_th = con.get("coverage_threshold", 0.5)
+        if con["hit"]:
+            detail = (
+                f"其中整题照抄 {con['exact_hit']} 条"
+                if con.get("exact_hit")
+                else f"最长连续重合 {con.get('max_shared', 0)} 个 gram"
+            )
+            print(
+                f"评测集污染：{con['hit']} / {_fmt(rep.kept)} 条疑似泄漏"
+                f"（判定线 包含度 ≥ {cov_th:.0%} 且连续重合 ≥ {minsh} 个 gram；"
+                f"{detail}，最高覆盖 {con.get('max_coverage', 0) * 100:.0f}%）"
+            )
+        else:
+            # 0 条也要报出「最接近的那一题有多接近」，否则读者无法判断是真的干净还是没测
+            print(
+                f"评测集污染：0 / {_fmt(rep.kept)} 条"
+                f"（最接近的一题连续重合 {con.get('max_shared', 0)} 个 gram，"
+                f"判定线 {minsh} 个 ≈ {minsh + con.get('ngram', 13) - 1} 字）"
+            )
         for ex in con.get("examples", []):
             what = (
                 "整题照抄"
