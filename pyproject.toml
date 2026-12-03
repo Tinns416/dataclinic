@@ -1,0 +1,54 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "dataclinic"
+version = "0.1.0"
+description = "训练之前先看数据：五道筛子、近似重复聚类、评测集污染检测。零依赖，一条命令出单页报告。"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Tinns416" }]
+keywords = [
+  "dataset", "data-quality", "dedup", "near-duplicate", "minhash",
+  "contamination", "benchmark", "llm", "fine-tuning", "sft",
+]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Science/Research",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.urls]
+Homepage = "https://github.com/Tinns416/dataclinic"
+Repository = "https://github.com/Tinns416/dataclinic"
+Issues = "https://github.com/Tinns416/dataclinic/issues"
+
+[project.scripts]
+dataclinic = "dataclinic.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/dataclinic"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "src/dataclinic",
+  "tests",
+  "examples",
+  "README.md",
+  "LICENSE",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
